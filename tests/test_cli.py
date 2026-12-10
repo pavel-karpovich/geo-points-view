@@ -50,7 +50,7 @@ class EndToEndTest(unittest.TestCase):
             out = io.StringIO()
             with contextlib.redirect_stdout(out):
                 rc = main(['0.1,0.1', '0.9,0.9', '--name-a', 'Low Point', '--name-b', 'Пик', '--step', '500',
-                           '--summit-zone', '2000',
+                           '--summit-zone', '2000', '--name-obstacle', 'Ridge & Co',
                            '--cache-dir', str(cache), '--output-dir', str(root / 'output'),
                            '--diagrams-dir', str(root / 'diagrams'), '--no-png', '--quiet'])
             self.assertEqual(rc, 0)
@@ -64,6 +64,7 @@ class EndToEndTest(unittest.TestCase):
             self.assertTrue(all(c['visible'] for c in result['cases']))
             self.assertAlmostEqual(result['target']['h_m'], 3000, delta=100)  # summit falls between pixel centres
             self.assertIn('YES', out.getvalue())
+            self.assertIn('Ridge &amp; Co, ', diagram.read_text(encoding='utf-8'))
 
 
 if __name__ == '__main__':

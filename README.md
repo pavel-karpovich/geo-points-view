@@ -71,6 +71,7 @@ The first run for a new area downloads the DEM tiles it needs (1×1° each, abou
 | `B` | — | Target, `"lat,lon"`. Approximate summit coordinates are fine, see `--snap-b`. |
 | `--name-a NAME` | `A` | Observer name, used in the diagram and in file names. |
 | `--name-b NAME` | `B` | Target name, used in the diagram and in file names. |
+| `--name-obstacle NAME` | — | Name of the ridge or peak the diagram marks: the blocker when the target is hidden, else the highest foreground point. Look it up from the obstacle list of a first run. |
 | `--eye M` | `2` | Eye height above the ground, m. Use it for towers and rooftops. |
 | `--h-a M` | DEM | Observer ground altitude, m, instead of the DEM value. |
 | `--h-b M` | DEM | Target altitude, m, e.g. the official summit height instead of the DEM pixel. |

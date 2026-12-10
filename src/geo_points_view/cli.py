@@ -72,6 +72,8 @@ def build_parser() -> argparse.ArgumentParser:
     g = p.add_argument_group('points')
     g.add_argument('--name-a', default='A', help='observer name for the diagram and file names (default: A)')
     g.add_argument('--name-b', default='B', help='target name for the diagram and file names (default: B)')
+    g.add_argument('--name-obstacle', default='', metavar='NAME',
+                   help='name of the ridge or peak the diagram marks (the blocker, or the highest foreground point)')
     g.add_argument('--eye', type=float, default=2.0, metavar='M', help='eye height above the ground, m (default: 2)')
     g.add_argument('--h-a', type=float, metavar='M', help='observer ground altitude instead of the DEM value, m')
     g.add_argument('--h-b', type=float, metavar='M', help='target altitude instead of the DEM value, m '
@@ -119,7 +121,8 @@ def write_outputs(run_dir: Path, result: Result, profile, opt) -> None:
         w.writerow(['dist_m', 'lat', 'lon', 'h_bilinear_m', 'h_max4_m'])
         for s in profile:
             w.writerow(['%.1f' % s.dist_m, '%.6f' % s.lat, '%.6f' % s.lon, '%.1f' % s.h, '%.1f' % s.h_max])
-    (run_dir / 'profile.svg').write_text(draw_svg(result, profile, opt.k, opt.zones, opt.lang), encoding='utf-8')
+    svg = draw_svg(result, profile, opt.k, opt.zones, opt.lang, opt.name_obstacle)
+    (run_dir / 'profile.svg').write_text(svg, encoding='utf-8')
 
 
 def print_summary(result: Result, opt, out=None) -> None:

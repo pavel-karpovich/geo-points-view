@@ -13,6 +13,7 @@ TEXT: dict[str, dict[str, str]] = {
         'm': 'm', 'km': 'km',
         'verdict_visible': '{b} is visible: ≈{v:.0f} m rises above the foreground',
         'verdict_hidden': '{b} is hidden by a {h:.0f} m point at {d:.1f} km',
+        'verdict_hidden_named': '{b} is hidden by {n} ({h:.0f} m, {d:.1f} km)',
         # console summary
         'observer': 'Observer', 'target': 'Target',
         'ground': 'ground {g:.0f} m + eye {e:.1f} m',
@@ -38,6 +39,7 @@ TEXT: dict[str, dict[str, str]] = {
         'm': 'м', 'km': 'км',
         'verdict_visible': '{b} виден: над передним планом поднимается ≈{v:.0f} м',
         'verdict_hidden': '{b} не виден: закрывает точка {h:.0f} м на {d:.1f} км',
+        'verdict_hidden_named': '{b} не виден: закрывает {n} ({h:.0f} м, {d:.1f} км)',
         'observer': 'Наблюдатель', 'target': 'Цель',
         'ground': 'земля {g:.0f} м + глаза {e:.1f} м',
         'distance': 'Расстояние {d:.1f} км, азимут {b:.1f}°',

@@ -24,8 +24,12 @@ def _nice_step(span: float) -> int:
     return 10000
 
 
-def draw_svg(result: Result, profile: list[Sample], k: float, zones: Zones, lang: str) -> str:
-    """Profile in the observer's tangent-plane frame: rays are straight, altitude lines curve down."""
+def draw_svg(result: Result, profile: list[Sample], k: float, zones: Zones, lang: str,
+             obstacle_name: str = '') -> str:
+    """Profile in the observer's tangent-plane frame: rays are straight, altitude lines curve down.
+
+    obstacle_name labels the point the second ray touches (the blocker, or the foreground maximum).
+    """
     case = result.case(k)
     obs, tgt = result.observer, result.target
     re = effective_radius(k)
@@ -114,16 +118,17 @@ def draw_svg(result: Result, profile: list[Sample], k: float, zones: Zones, lang
     sx, sy = tangent_xy(second.dist_km * 1000, second.h_m, re)
     o.append('<circle cx="%.1f" cy="%.1f" r="3" fill="#1f77b4"/>' % (X(sx), Y(sy)))
     anchor = 'end' if X(sx) > WIDTH - mr - 160 else 'start' if X(sx) < ml + 160 else 'middle'
-    o.append('<text x="%.1f" y="%.1f" text-anchor="%s" fill="#1f5f99">%.0f %s, %.1f %s</text>' % (
+    o.append('<text x="%.1f" y="%.1f" text-anchor="%s" fill="#1f5f99">%s%.0f %s, %.1f %s</text>' % (
         # near either edge the label goes under the point, clear of the rays converging there;
         # near the observer it also has to clear the observer's own label
         X(sx) + {'end': -8, 'start': 8, 'middle': 0}[anchor], Y(sy) + {'end': 22, 'start': 38, 'middle': -10}[anchor],
-        anchor,
+        anchor, escape(obstacle_name) + ', ' if obstacle_name else '',
         second.h_m, t('m'), second.dist_km, t('km')))
 
     # title and legend
     verdict = (tr(lang, 'verdict_visible', b=tgt.name, v=case.target_visible_above_foreground_m) if case.visible
-               else tr(lang, 'verdict_hidden', b=tgt.name, h=case.blocker.h_m, d=case.blocker.dist_km))
+               else tr(lang, 'verdict_hidden_named' if obstacle_name else 'verdict_hidden', b=tgt.name,
+                       n=obstacle_name, h=case.blocker.h_m, d=case.blocker.dist_km))
     o.append('<text x="%d" y="22" font-size="15" font-weight="bold">%s → %s · %.1f %s · %s</text>' % (
         ml, escape(obs.name), escape(tgt.name), dist / 1000, t('km'), escape(verdict)))
     legend = [('#d62728', '', t('ray_target', b=tgt.name)),
